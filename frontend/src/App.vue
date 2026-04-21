@@ -1,5 +1,24 @@
 <template>
   <div class="app-container">
+    <transition name="toast">
+      <div v-if="toast.show" :class="['toast-notification', `toast-${toast.type}`]">
+        <span class="toast-icon">
+          <svg v-if="toast.type === 'success'" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.709 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 4L12 14.01L9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg v-else-if="toast.type === 'error'" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M15 9L9 15M9 9L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg v-else-if="toast.type === 'warning'" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18C1.66221 18.2713 1.57462 18.58 1.57462 18.895C1.57462 19.21 1.66221 19.5187 1.82 19.79C1.97779 20.0613 2.19748 20.2934 2.46163 20.4681C2.72578 20.6429 3.02608 20.7551 3.33502 20.7962C3.64396 20.8373 3.95522 20.806 4.245 20.704L20.755 4.70401C21.0448 4.60198 21.306 4.47067 21.515 4.25397C21.724 4.03726 21.8735 3.74394 21.9487 3.42967C22.0239 3.1154 22.0224 2.79153 21.9444 2.47943C21.8663 2.16733 21.7146 1.87709 21.505 1.64601C21.2954 1.41493 21.0351 1.25129 20.75 1.17901C20.4649 1.10672 20.1705 1.12836 19.8934 1.24151C19.6163 1.35466 19.3677 1.55518 19.17 1.82001L10.29 3.86Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="toast-message">{{ toast.message }}</span>
+      </div>
+    </transition>
+
     <header class="header">
       <div class="header-content">
         <div class="header-left">
@@ -151,11 +170,14 @@
                   </select>
                 </div>
               </div>
-              <button @click="createVenue" class="btn btn-primary btn-block">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <button @click="createVenue" :disabled="loading.venue" class="btn btn-primary btn-block">
+                <svg v-if="!loading.venue" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                保存场馆
+                <svg v-else class="btn-spinner" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2V6M12 18V22M6 12H2M22 12H18M19.07 4.93L16.24 7.76M7.76 16.24L4.93 19.07M19.07 19.07L16.24 16.24M7.76 7.76L4.93 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                {{ loading.venue ? '保存中...' : '保存场馆' }}
               </button>
             </div>
           </div>
@@ -188,11 +210,14 @@
                   </select>
                 </div>
               </div>
-              <button @click="createMember" class="btn btn-primary btn-block">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <button @click="createMember" :disabled="loading.member" class="btn btn-primary btn-block">
+                <svg v-if="!loading.member" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                保存会员
+                <svg v-else class="btn-spinner" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2V6M12 18V22M6 12H2M22 12H18M19.07 4.93L16.24 7.76M7.76 16.24L4.93 19.07M19.07 19.07L16.24 16.24M7.76 7.76L4.93 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                {{ loading.member ? '保存中...' : '保存会员' }}
               </button>
             </div>
           </div>
@@ -233,11 +258,14 @@
                   <input v-model="bookingForm.timeSlot" placeholder="如18:00-19:00" class="form-input" />
                 </div>
               </div>
-              <button @click="createBooking" class="btn btn-primary btn-block">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <button @click="createBooking" :disabled="loading.booking" class="btn btn-primary btn-block">
+                <svg v-if="!loading.booking" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                保存预约
+                <svg v-else class="btn-spinner" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2V6M12 18V22M6 12H2M22 12H18M19.07 4.93L16.24 7.76M7.76 16.24L4.93 19.07M19.07 19.07L16.24 16.24M7.76 7.76L4.93 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                {{ loading.booking ? '保存中...' : '保存预约' }}
               </button>
             </div>
           </div>
@@ -399,42 +427,141 @@ const venueForm = reactive({ name: '', type: '', capacity: 0, status: '开放中
 const memberForm = reactive({ name: '', phone: '', level: '普通' })
 const bookingForm = reactive({ venueId: 0, memberId: 0, bookingDate: '', timeSlot: '' })
 
-async function loadData() {
-  const [dashboardData, venueData, memberData, bookingData] = await Promise.all([
-    api.getDashboard(),
-    api.getVenues(),
-    api.getMembers(),
-    api.getBookings()
-  ])
+const loading = reactive({
+  venue: false,
+  member: false,
+  booking: false
+})
 
-  Object.assign(dashboard, dashboardData)
-  venues.value = venueData
-  members.value = memberData
-  bookings.value = bookingData
+const toast = reactive({
+  show: false,
+  type: 'success',
+  message: ''
+})
+
+function showToast(type, message) {
+  console.log(`[Toast] ${type}: ${message}`)
+  toast.type = type
+  toast.message = message
+  toast.show = true
+  setTimeout(() => {
+    toast.show = false
+  }, 3000)
+}
+
+function validateForm(form, requiredFields) {
+  for (const field of requiredFields) {
+    const value = form[field]
+    if (value === undefined || value === null || value === '' || value === 0) {
+      return false
+    }
+  }
+  return true
+}
+
+async function loadData() {
+  try {
+    const [dashboardData, venueData, memberData, bookingData] = await Promise.all([
+      api.getDashboard(),
+      api.getVenues(),
+      api.getMembers(),
+      api.getBookings()
+    ])
+
+    Object.assign(dashboard, dashboardData)
+    venues.value = venueData
+    members.value = memberData
+    bookings.value = bookingData
+  } catch (error) {
+    console.warn('[loadData] 加载数据失败:', error.message)
+  }
 }
 
 async function createVenue() {
-  if (!venueForm.name || !venueForm.type || !venueForm.capacity) return
-  await api.addVenue(venueForm)
-  Object.assign(venueForm, { name: '', type: '', capacity: 0, status: '开放中' })
-  await loadData()
+  console.log('[按钮点击] createVenue 被调用')
+  console.log('[表单数据]', JSON.stringify(venueForm))
+  
+  if (!validateForm(venueForm, ['name', 'type', 'capacity'])) {
+    console.log('[表单验证] 失败 - 缺少必填字段')
+    showToast('warning', '请填写场馆名称、类型和容纳人数')
+    return
+  }
+
+  loading.venue = true
+  console.log('[API调用] 开始调用 addVenue')
+  
+  try {
+    await api.addVenue(venueForm)
+    console.log('[API调用] addVenue 成功')
+    showToast('success', '场馆创建成功！')
+    Object.assign(venueForm, { name: '', type: '', capacity: 0, status: '开放中' })
+    await loadData()
+  } catch (error) {
+    console.error('[API调用] addVenue 失败:', error.message)
+    showToast('error', error.message || '创建场馆失败')
+  } finally {
+    loading.venue = false
+  }
 }
 
 async function createMember() {
-  if (!memberForm.name || !memberForm.phone) return
-  await api.addMember(memberForm)
-  Object.assign(memberForm, { name: '', phone: '', level: '普通' })
-  await loadData()
+  console.log('[按钮点击] createMember 被调用')
+  console.log('[表单数据]', JSON.stringify(memberForm))
+  
+  if (!validateForm(memberForm, ['name', 'phone'])) {
+    console.log('[表单验证] 失败 - 缺少必填字段')
+    showToast('warning', '请填写会员姓名和手机号码')
+    return
+  }
+
+  loading.member = true
+  console.log('[API调用] 开始调用 addMember')
+  
+  try {
+    await api.addMember(memberForm)
+    console.log('[API调用] addMember 成功')
+    showToast('success', '会员创建成功！')
+    Object.assign(memberForm, { name: '', phone: '', level: '普通' })
+    await loadData()
+  } catch (error) {
+    console.error('[API调用] addMember 失败:', error.message)
+    showToast('error', error.message || '创建会员失败')
+  } finally {
+    loading.member = false
+  }
 }
 
 async function createBooking() {
-  if (!bookingForm.venueId || !bookingForm.memberId || !bookingForm.bookingDate || !bookingForm.timeSlot) return
-  await api.addBooking(bookingForm)
-  Object.assign(bookingForm, { venueId: 0, memberId: 0, bookingDate: '', timeSlot: '' })
-  await loadData()
+  console.log('[按钮点击] createBooking 被调用')
+  console.log('[表单数据]', JSON.stringify(bookingForm))
+  
+  if (!validateForm(bookingForm, ['venueId', 'memberId', 'bookingDate', 'timeSlot'])) {
+    console.log('[表单验证] 失败 - 缺少必填字段')
+    showToast('warning', '请选择场馆、会员并填写预约日期和时间段')
+    return
+  }
+
+  loading.booking = true
+  console.log('[API调用] 开始调用 addBooking')
+  
+  try {
+    await api.addBooking(bookingForm)
+    console.log('[API调用] addBooking 成功')
+    showToast('success', '预约创建成功！')
+    Object.assign(bookingForm, { venueId: 0, memberId: 0, bookingDate: '', timeSlot: '' })
+    await loadData()
+  } catch (error) {
+    console.error('[API调用] addBooking 失败:', error.message)
+    showToast('error', error.message || '创建预约失败')
+  } finally {
+    loading.booking = false
+  }
 }
 
-onMounted(loadData)
+onMounted(() => {
+  console.log('[App] 组件已挂载，开始加载数据')
+  loadData()
+})
 </script>
 
 <style scoped>
@@ -1095,6 +1222,102 @@ onMounted(loadData)
   font-size: 13px;
   color: #8c8c8c;
   margin: 0;
+}
+
+.toast-notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 280px;
+}
+
+.toast-notification .toast-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.toast-notification .toast-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.toast-notification .toast-message {
+  flex: 1;
+}
+
+.toast-success {
+  background: linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%);
+  border: 1px solid #b7eb8f;
+  color: #389e0d;
+}
+
+.toast-success .toast-icon {
+  color: #52c41a;
+}
+
+.toast-error {
+  background: linear-gradient(135deg, #fff2f0 0%, #ffccc7 100%);
+  border: 1px solid #ffa39e;
+  color: #cf1322;
+}
+
+.toast-error .toast-icon {
+  color: #ff4d4f;
+}
+
+.toast-warning {
+  background: linear-gradient(135deg, #fffbe6 0%, #ffe58f 100%);
+  border: 1px solid #ffd666;
+  color: #d48806;
+}
+
+.toast-warning .toast-icon {
+  color: #faad14;
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: all 0.3s ease;
+}
+
+.toast-enter-from {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.toast-leave-to {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 1200px) {
