@@ -1,97 +1,388 @@
 <template>
-  <div>
-    <h1>体育馆管理系统（无数据库版）</h1>
+  <div class="app-container">
+    <header class="header">
+      <div class="header-content">
+        <div class="header-left">
+          <div class="logo">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="header-title">
+            <h1>体育馆管理系统</h1>
+            <span class="header-subtitle">无数据库版</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-info">
+            <span class="info-label">系统状态</span>
+            <span class="info-status online">运行中</span>
+          </div>
+        </div>
+      </div>
+    </header>
 
-    <div class="grid">
-      <div class="card">
-        <h3>场馆总数</h3>
-        <div>{{ dashboard.totalVenues }}</div>
-      </div>
-      <div class="card">
-        <h3>会员总数</h3>
-        <div>{{ dashboard.totalMembers }}</div>
-      </div>
-      <div class="card">
-        <h3>预约总数</h3>
-        <div>{{ dashboard.totalBookings }}</div>
-      </div>
-      <div class="card">
-        <h3>有效预约</h3>
-        <div>{{ dashboard.activeBookings }}</div>
-      </div>
-    </div>
+    <main class="main-content">
+      <section class="dashboard-section">
+        <div class="section-header">
+          <h2 class="section-title">数据概览</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon venue-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 21H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 21V10L12 4L20 10V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 21V12H15V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value">{{ dashboard.totalVenues }}</div>
+              <div class="stat-label">场馆总数</div>
+            </div>
+            <div class="stat-trend up">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7 7H17V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
 
-    <div class="row">
-      <div class="panel">
-        <h3>新增场馆</h3>
-        <input v-model="venueForm.name" placeholder="场馆名称" />
-        <input v-model="venueForm.type" placeholder="类型，如篮球" />
-        <input v-model.number="venueForm.capacity" type="number" placeholder="容量" />
-        <select v-model="venueForm.status">
-          <option value="开放中">开放中</option>
-          <option value="维护中">维护中</option>
-        </select>
-        <button @click="createVenue">保存场馆</button>
+          <div class="stat-card">
+            <div class="stat-icon member-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 11C11.2091 11 13 9.20914 13 7C13 4.79086 11.2091 3 9 3C6.79086 3 5 4.79086 5 7C5 9.20914 6.79086 11 9 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20.005 15.13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 3.13C16.8604 3.35031 17.623 3.8507 18.1676 4.55232C18.7122 5.25394 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75606 18.1676 9.45768C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value">{{ dashboard.totalMembers }}</div>
+              <div class="stat-label">会员总数</div>
+            </div>
+            <div class="stat-trend up">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7 7H17V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon booking-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 2V4M16 2V4M3 10H21M6 4H18C19.1046 4 20 4.89543 20 6V20C20 21.1046 19.1046 22 18 22H6C4.89543 22 4 21.1046 4 20V6C4 4.89543 4.89543 4 6 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 13H16M12 17H16M8 13H8.01M8 17H8.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value">{{ dashboard.totalBookings }}</div>
+              <div class="stat-label">预约总数</div>
+            </div>
+            <div class="stat-trend up">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7 7H17V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="stat-card active">
+            <div class="stat-icon active-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.709 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 4L12 14.01L9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value">{{ dashboard.activeBookings }}</div>
+              <div class="stat-label">有效预约</div>
+            </div>
+            <div class="stat-trend up">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7 7H17V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="forms-section">
+        <div class="section-header">
+          <h2 class="section-title">新增管理</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="forms-grid">
+          <div class="form-card">
+            <div class="form-card-header">
+              <div class="form-card-icon venue">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 21H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M4 21V10L12 4L20 10V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 21V12H15V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 class="form-card-title">新增场馆</h3>
+            </div>
+            <div class="form-card-body">
+              <div class="form-group">
+                <label class="form-label">场馆名称</label>
+                <input v-model="venueForm.name" placeholder="请输入场馆名称" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">场馆类型</label>
+                <input v-model="venueForm.type" placeholder="如篮球、羽毛球" class="form-input" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">容纳人数</label>
+                  <input v-model.number="venueForm.capacity" type="number" placeholder="容量" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">状态</label>
+                  <select v-model="venueForm.status" class="form-select">
+                    <option value="开放中">开放中</option>
+                    <option value="维护中">维护中</option>
+                  </select>
+                </div>
+              </div>
+              <button @click="createVenue" class="btn btn-primary btn-block">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                保存场馆
+              </button>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <div class="form-card-header">
+              <div class="form-card-icon member">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 11C11.2091 11 13 9.20914 13 7C13 4.79086 11.2091 3 9 3C6.79086 3 5 4.79086 5 7C5 9.20914 6.79086 11 9 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 class="form-card-title">新增会员</h3>
+            </div>
+            <div class="form-card-body">
+              <div class="form-group">
+                <label class="form-label">会员姓名</label>
+                <input v-model="memberForm.name" placeholder="请输入会员姓名" class="form-input" />
+              </div>
+              <div class="form-row">
+                <div class="form-group flex-2">
+                  <label class="form-label">手机号码</label>
+                  <input v-model="memberForm.phone" placeholder="请输入手机号" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">会员等级</label>
+                  <select v-model="memberForm.level" class="form-select">
+                    <option value="普通">普通</option>
+                    <option value="VIP">VIP</option>
+                  </select>
+                </div>
+              </div>
+              <button @click="createMember" class="btn btn-primary btn-block">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                保存会员
+              </button>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <div class="form-card-header">
+              <div class="form-card-icon booking">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 2V4M16 2V4M3 10H21M6 4H18C19.1046 4 20 4.89543 20 6V20C20 21.1046 19.1046 22 18 22H6C4.89543 22 4 21.1046 4 20V6C4 4.89543 4.89543 4 6 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 class="form-card-title">新增预约</h3>
+            </div>
+            <div class="form-card-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">选择场馆</label>
+                  <select v-model.number="bookingForm.venueId" class="form-select">
+                    <option disabled value="0">请选择</option>
+                    <option v-for="v in venues" :key="v.id" :value="v.id">{{ v.name }}</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">选择会员</label>
+                  <select v-model.number="bookingForm.memberId" class="form-select">
+                    <option disabled value="0">请选择</option>
+                    <option v-for="m in members" :key="m.id" :value="m.id">{{ m.name }}</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">预约日期</label>
+                  <input v-model="bookingForm.bookingDate" type="date" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">时间段</label>
+                  <input v-model="bookingForm.timeSlot" placeholder="如18:00-19:00" class="form-input" />
+                </div>
+              </div>
+              <button @click="createBooking" class="btn btn-primary btn-block">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                保存预约
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tables-section">
+        <div class="section-header">
+          <h2 class="section-title">数据列表</h2>
+          <div class="section-divider"></div>
+        </div>
+        
+        <div class="table-card">
+          <div class="table-card-header">
+            <div class="table-card-title">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 21H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 21V10L12 4L20 10V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              场馆列表
+            </div>
+            <div class="table-card-info">
+              共 <span class="highlight">{{ venues.length }}</span> 个场馆
+            </div>
+          </div>
+          <div class="table-card-body">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="text-center">ID</th>
+                    <th>场馆名称</th>
+                    <th>类型</th>
+                    <th class="text-center">容量</th>
+                    <th class="text-center">状态</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="v in venues" :key="v.id" class="table-row">
+                    <td class="text-center">
+                      <span class="id-badge">{{ v.id }}</span>
+                    </td>
+                    <td>
+                      <div class="cell-name">{{ v.name }}</div>
+                    </td>
+                    <td>
+                      <span class="type-tag">{{ v.type }}</span>
+                    </td>
+                    <td class="text-center">
+                      <span class="capacity-value">{{ v.capacity }} 人</span>
+                    </td>
+                    <td class="text-center">
+                      <span :class="['status-badge', v.status === '开放中' ? 'status-open' : 'status-maintenance']">
+                        {{ v.status }}
+                      </span>
+                    </td>
+                  </tr>
+                  <tr v-if="venues.length === 0" class="empty-row">
+                    <td colspan="5" class="empty-cell">
+                      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 7L12 3L4 7M20 7L12 11M20 7V17C20 17.5304 19.7893 18.0391 19.4142 18.4142C19.0391 18.7893 18.5304 19 18 19H6C5.46957 19 4.96086 18.7893 4.58579 18.4142C4.21071 18.0391 4 17.5304 4 17V7M12 11L4 7M12 11V19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <p>暂无场馆数据</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-card-header">
+            <div class="table-card-title">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 2V4M16 2V4M3 10H21M6 4H18C19.1046 4 20 4.89543 20 6V20C20 21.1046 19.1046 22 18 22H6C4.89543 22 4 21.1046 4 20V6C4 4.89543 4.89543 4 6 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              预约列表
+            </div>
+            <div class="table-card-info">
+              共 <span class="highlight">{{ bookings.length }}</span> 条预约
+            </div>
+          </div>
+          <div class="table-card-body">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="text-center">ID</th>
+                    <th class="text-center">场馆ID</th>
+                    <th class="text-center">会员ID</th>
+                    <th>预约日期</th>
+                    <th>时间段</th>
+                    <th class="text-center">状态</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="b in bookings" :key="b.id" class="table-row">
+                    <td class="text-center">
+                      <span class="id-badge">{{ b.id }}</span>
+                    </td>
+                    <td class="text-center">
+                      <span class="id-ref">{{ b.venueId }}</span>
+                    </td>
+                    <td class="text-center">
+                      <span class="id-ref">{{ b.memberId }}</span>
+                    </td>
+                    <td>
+                      <div class="cell-date">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M8 2V4M16 2V4M3 10H21M6 4H18C19.1046 4 20 4.89543 20 6V20C20 21.1046 19.1046 22 18 22H6C4.89543 22 4 21.1046 4 20V6C4 4.89543 4.89543 4 6 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        {{ b.bookingDate }}
+                      </div>
+                    </td>
+                    <td>
+                      <span class="time-slot">{{ b.timeSlot }}</span>
+                    </td>
+                    <td class="text-center">
+                      <span class="status-badge status-booked">
+                        {{ b.status || '已预约' }}
+                      </span>
+                    </td>
+                  </tr>
+                  <tr v-if="bookings.length === 0" class="empty-row">
+                    <td colspan="6" class="empty-cell">
+                      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 5H7C6.46957 5 5.96086 5.21071 5.58579 5.58579C5.21071 5.96086 5 6.46957 5 7V19C5 19.5304 5.21071 20.0391 5.58579 20.4142C5.96086 20.7893 6.46957 21 7 21H17C17.5304 21 18.0391 20.7893 18.4142 20.4142C18.7893 20.0391 19 19.5304 19 19V7C19 6.46957 18.7893 5.96086 18.4142 5.58579C18.0391 5.21071 17.5304 5 17 5H15M9 5C9 6.10457 9.89543 7 11 7H13C14.1046 7 15 6.10457 15 5M9 5C9 3.89543 9.89543 3 11 3H13C14.1046 3 15 3.89543 15 5M12 12H12.01M12 16H12.01M8 12H8.01M8 16H8.01M16 12H16.01M16 16H16.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <p>暂无预约数据</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <p>体育馆管理系统（无数据库版） © 2026</p>
       </div>
-
-      <div class="panel">
-        <h3>新增会员</h3>
-        <input v-model="memberForm.name" placeholder="会员姓名" />
-        <input v-model="memberForm.phone" placeholder="手机号" />
-        <select v-model="memberForm.level">
-          <option value="普通">普通</option>
-          <option value="VIP">VIP</option>
-        </select>
-        <button @click="createMember">保存会员</button>
-      </div>
-
-      <div class="panel">
-        <h3>新增预约</h3>
-        <select v-model.number="bookingForm.venueId">
-          <option disabled value="0">选择场馆</option>
-          <option v-for="v in venues" :key="v.id" :value="v.id">{{ v.name }}</option>
-        </select>
-        <select v-model.number="bookingForm.memberId">
-          <option disabled value="0">选择会员</option>
-          <option v-for="m in members" :key="m.id" :value="m.id">{{ m.name }}</option>
-        </select>
-        <input v-model="bookingForm.bookingDate" type="date" />
-        <input v-model="bookingForm.timeSlot" placeholder="时间段，如18:00-19:00" />
-        <button @click="createBooking">保存预约</button>
-      </div>
-    </div>
-
-    <div class="panel" style="margin-top: 12px;">
-      <h3>场馆列表</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th><th>名称</th><th>类型</th><th>容量</th><th>状态</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="v in venues" :key="v.id">
-            <td>{{ v.id }}</td><td>{{ v.name }}</td><td>{{ v.type }}</td><td>{{ v.capacity }}</td><td>{{ v.status }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="panel" style="margin-top: 12px;">
-      <h3>预约列表</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th><th>场馆ID</th><th>会员ID</th><th>日期</th><th>时间段</th><th>状态</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="b in bookings" :key="b.id">
-            <td>{{ b.id }}</td><td>{{ b.venueId }}</td><td>{{ b.memberId }}</td><td>{{ b.bookingDate }}</td><td>{{ b.timeSlot }}</td><td>{{ b.status }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    </footer>
   </div>
 </template>
 
@@ -145,3 +436,699 @@ async function createBooking() {
 
 onMounted(loadData)
 </script>
+
+<style scoped>
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 4px 16px -2px rgba(0, 0, 0, 0.03);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.logo svg {
+  width: 28px;
+  height: 28px;
+}
+
+.header-title h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.header-subtitle {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  display: block;
+  margin-top: 2px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.header-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+.info-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.info-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.info-status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #52c41a;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+.main-content {
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  width: 100%;
+}
+
+.dashboard-section,
+.forms-section,
+.tables-section {
+  margin-bottom: 32px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #262626;
+  margin: 0;
+}
+
+.section-divider {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #f0f0f0 0%, transparent 100%);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #1890ff;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), 0 8px 24px -4px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-card.active {
+  background: linear-gradient(135deg, #e6f7ff 0%, #fff 100%);
+  border: 1px solid rgba(24, 144, 255, 0.2);
+}
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.venue-icon {
+  background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%);
+  color: #1890ff;
+}
+
+.member-icon {
+  background: linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%);
+  color: #52c41a;
+}
+
+.booking-icon {
+  background: linear-gradient(135deg, #fff7e6 0%, #ffe58f 100%);
+  color: #faad14;
+}
+
+.active-icon {
+  background: linear-gradient(135deg, #fff1f0 0%, #ffccc7 100%);
+  color: #ff4d4f;
+}
+
+.stat-info {
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #262626;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #595959;
+  margin-top: 4px;
+}
+
+.stat-trend {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-trend.up {
+  background: rgba(82, 196, 26, 0.1);
+  color: #52c41a;
+}
+
+.stat-trend svg {
+  width: 16px;
+  height: 16px;
+}
+
+.forms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.form-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.form-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 4px 16px -2px rgba(0, 0, 0, 0.03);
+}
+
+.form-card-header {
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #fafafa 0%, #fff 100%);
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-card-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.form-card-icon.venue {
+  background: rgba(24, 144, 255, 0.1);
+  color: #1890ff;
+}
+
+.form-card-icon.member {
+  background: rgba(82, 196, 26, 0.1);
+  color: #52c41a;
+}
+
+.form-card-icon.booking {
+  background: rgba(250, 173, 20, 0.1);
+  color: #faad14;
+}
+
+.form-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #262626;
+  margin: 0;
+}
+
+.form-card-body {
+  padding: 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #595959;
+  margin-bottom: 8px;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #262626;
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: #8c8c8c;
+}
+
+.form-input:hover,
+.form-select:hover {
+  border-color: #40a9ff;
+}
+
+.form-input:focus,
+.form-select:focus {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.1);
+}
+
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238C8C8C' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-row .form-group {
+  margin-bottom: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  outline: none;
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(24, 144, 255, 0.35);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #40a9ff 0%, #1890ff 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(24, 144, 255, 0.45);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(24, 144, 255, 0.3);
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.table-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.table-card:last-child {
+  margin-bottom: 0;
+}
+
+.table-card-header {
+  padding: 16px 24px;
+  background: linear-gradient(180deg, #fafafa 0%, #fff 100%);
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.table-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.table-card-title svg {
+  width: 20px;
+  height: 20px;
+  color: #1890ff;
+}
+
+.table-card-info {
+  font-size: 13px;
+  color: #595959;
+}
+
+.table-card-info .highlight {
+  color: #1890ff;
+  font-weight: 600;
+}
+
+.table-card-body {
+  padding: 0;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table thead {
+  background: #fafafa;
+}
+
+.data-table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #595959;
+  border-bottom: 1px solid #f0f0f0;
+  white-space: nowrap;
+}
+
+.data-table th.text-center {
+  text-align: center;
+}
+
+.data-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+  color: #262626;
+}
+
+.data-table td.text-center {
+  text-align: center;
+}
+
+.table-row {
+  transition: background-color 0.15s ease;
+}
+
+.table-row:hover {
+  background: #fafafa;
+}
+
+.table-row:last-child td {
+  border-bottom: none;
+}
+
+.id-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 24px;
+  padding: 0 8px;
+  background: #e6f7ff;
+  color: #1890ff;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.id-ref {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 6px;
+  background: #f5f5f5;
+  color: #595959;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+.cell-name {
+  font-weight: 500;
+  color: #262626;
+}
+
+.type-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(24, 144, 255, 0.08);
+  color: #1890ff;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+.capacity-value {
+  color: #595959;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+.status-open {
+  background: rgba(82, 196, 26, 0.1);
+  color: #52c41a;
+}
+
+.status-maintenance {
+  background: rgba(250, 173, 20, 0.1);
+  color: #faad14;
+}
+
+.status-booked {
+  background: #e6f7ff;
+  color: #1890ff;
+}
+
+.cell-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cell-date svg {
+  width: 14px;
+  height: 14px;
+  color: #8c8c8c;
+}
+
+.time-slot {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(114, 46, 209, 0.08);
+  color: #722ed1;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+.empty-row {
+  background: #ffffff;
+}
+
+.empty-cell {
+  padding: 48px 16px !important;
+  text-align: center;
+  color: #8c8c8c;
+}
+
+.empty-cell svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.empty-cell p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.footer {
+  background: #ffffff;
+  border-top: 1px solid #f0f0f0;
+  padding: 16px 24px;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-content p {
+  font-size: 13px;
+  color: #8c8c8c;
+  margin: 0;
+}
+
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .forms-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    padding: 12px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .main-content {
+    padding: 16px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .forms-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
